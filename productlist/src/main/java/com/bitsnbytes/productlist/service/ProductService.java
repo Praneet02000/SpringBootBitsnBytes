@@ -3,6 +3,7 @@ package com.bitsnbytes.productlist.service;
 import com.bitsnbytes.productlist.dto.ProductDTO;
 import com.bitsnbytes.productlist.entity.Category;
 import com.bitsnbytes.productlist.entity.Product;
+import com.bitsnbytes.productlist.exception.CategoryNotFoundException;
 import com.bitsnbytes.productlist.mapper.ProductMapper;
 import com.bitsnbytes.productlist.repository.CategoryRepository;
 import com.bitsnbytes.productlist.repository.ProductRepository;
@@ -26,7 +27,7 @@ public class ProductService {
 
         //find by id will return optional
         Category category=categoryRepository.findById(productDTO.getCategoryId())
-                .orElseThrow(()->new RuntimeException("Category not found!"));
+                .orElseThrow(()->new CategoryNotFoundException("Category id "+productDTO.getCategoryId()+" not found!"));
 
         //convert dto to entity
         Product product=ProductMapper.toProductEntity(productDTO,category);
